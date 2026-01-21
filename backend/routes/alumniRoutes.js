@@ -60,4 +60,20 @@ router.delete('/:id', auth, async (req, res) => {
     }
 });
 
+// Public: Register as Alumni
+router.post('/register', async (req, res) => {
+    try {
+        const newAlumni = new Alumni({
+            ...req.body,
+            batch: req.body.passingYear, // Sync batch with passingYear
+            verified: false
+        });
+        const alumni = await newAlumni.save();
+        res.status(201).json(alumni);
+    } catch (err) {
+        console.error(err);
+        res.status(500).json({ message: 'Server Error' });
+    }
+});
+
 module.exports = router;

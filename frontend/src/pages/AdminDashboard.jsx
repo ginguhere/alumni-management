@@ -8,7 +8,8 @@ const AdminDashboard = () => {
     const [alumni, setAlumni] = useState([]);
     const [showForm, setShowForm] = useState(false);
     const [formData, setFormData] = useState({
-        name: '', batch: '', company: '', role: '', linkedin: '', photo: ''
+        name: '', batch: '', company: '', role: '', linkedin: '', photo: '',
+        registrationNumber: '', branch: '', passingYear: '', address: ''
     });
     const [loading, setLoading] = useState(true);
 
@@ -129,7 +130,7 @@ const AdminDashboard = () => {
                             <thead className="bg-gray-50">
                                 <tr>
                                     <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Alumni</th>
-                                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Batch</th>
+                                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Academic</th>
                                     <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Role & Company</th>
                                     <th className="px-6 py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
                                     <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
@@ -145,11 +146,14 @@ const AdminDashboard = () => {
                                                 </div>
                                                 <div className="ml-4">
                                                     <div className="text-sm font-medium text-gray-900">{alum.name}</div>
-                                                    <a href={alum.linkedin} target="_blank" className="text-xs text-blue-500 hover:underline">LinkedIn</a>
+                                                    <div className="text-xs text-gray-500">{alum.registrationNumber}</div>
                                                 </div>
                                             </div>
                                         </td>
-                                        <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{alum.batch}</td>
+                                        <td className="px-6 py-4 whitespace-nowrap">
+                                            {alum.branch && <div className="text-sm text-gray-900">{alum.branch}</div>}
+                                            <div className="text-sm text-gray-500">Class of {alum.passingYear || alum.batch}</div>
+                                        </td>
                                         <td className="px-6 py-4 whitespace-nowrap">
                                             <div className="text-sm text-gray-900">{alum.role}</div>
                                             <div className="text-xs text-gray-500">{alum.company}</div>

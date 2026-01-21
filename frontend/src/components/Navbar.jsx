@@ -32,9 +32,14 @@ const Navbar = () => {
                             </>
                         ) : (
                             !isAdminRoute && (
-                                <Link to="/admin/login">
-                                    <Button variant="outline" className="text-sm border-gray-200 hover:bg-gray-50 text-gray-700">Admin Login</Button>
-                                </Link>
+                                <div className="flex gap-2">
+                                    <Link to="/register">
+                                        <Button variant="primary" className="text-sm">Register as Alumni</Button>
+                                    </Link>
+                                    <Link to="/admin/login">
+                                        <Button variant="outline" className="text-sm border-gray-200 hover:bg-gray-50 text-gray-700">Admin Login</Button>
+                                    </Link>
+                                </div>
                             )
                         )}
                     </div>
